@@ -139,6 +139,25 @@ form .btn-gold{width:100%;margin-top:22px;padding:16px}
 .out .note{font-size:14px;color:var(--muted);margin-top:10px}
 .err{color:#e59b7a;font-size:15px;margin-top:10px;display:none}
 
+
+/* SLIDERS */
+.slider{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.slider::-webkit-scrollbar{display:none}
+.slider>*{scroll-snap-align:start;flex:0 0 auto}
+.grid.slider>.drink{width:72%;border-bottom:0}
+.events.slider{gap:14px}.events.slider>.ev{width:86%}
+.pkgs.slider{gap:16px;padding-top:2px}.pkgs.slider>.pkg{width:86%}
+@media(min-width:620px){.grid.slider>.drink{width:40%}.events.slider>.ev{width:60%}.pkgs.slider>.pkg{width:60%}}
+@media(min-width:900px){.grid.slider>.drink{width:25%}.events.slider>.ev{width:48%}.pkgs.slider>.pkg{width:calc((100% - 32px)/3)}}
+.snav{display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 0 4px}
+.menu-block .snav{border-top:1px solid var(--line-soft);padding:12px 0}
+.dots{display:flex;gap:7px}
+.dots button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(212,173,98,.3);cursor:pointer;transition:all .25s}
+.dots button.on{background:var(--gold);width:20px;border-radius:4px}
+.arr{width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--gold);font-size:18px;line-height:1;cursor:pointer;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.arr:disabled{opacity:.25;cursor:default}
+.swipe-hint{font-family:Cinzel,serif;font-size:9.5px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-left:auto;padding-right:2px}
+
 /* FOOTER */
 footer{text-align:center;padding:40px 0 60px;border-top:1px solid var(--line-soft);margin-top:30px}
 footer .logo{padding:16px 20px 12px} footer .logo svg{width:180px}
@@ -199,13 +218,13 @@ footer .fine{color:#7d7262;font-size:13.5px;margin-top:6px}
   <section id="events" class="wrap">
     <h2 class="h2 dash reveal" data-i="events_title">Your event</h2>
     <p class="lead reveal" data-i="events_lead">We bring the bar, the bartenders and the menu to your celebration in Delaware and nearby. You enjoy your guests; we pour.</p>
-    <div class="events" id="eventCards"></div>
+    <div class="events slider" id="eventCards"></div>
   </section>
 
   <!-- PACKAGES -->
   <section id="packages" class="wrap">
     <h2 class="h2 dash reveal" data-i="pkgs_title">Packages</h2>
-    <div class="pkgs" id="pkgCards"></div>
+    <div class="pkgs slider" id="pkgCards"></div>
     <div class="addons reveal">
       <small data-i="addons">Add-ons</small>
       <div class="chips" id="chips"></div>
@@ -296,7 +315,7 @@ const T = {
   pkgs_title:"Packages",addons:"Add-ons",how_title:"How it works",book_title:"Book your event",book_k:"Book your event",
   book_script:"Great drinks,<br>better moments",f_name:"Name",f_phone:"Phone",f_date:"Event date",f_guests:"Guests",f_type:"Event type",
   f_pkg:"Package",f_hours:"Hours of service",f_city:"City / Venue",f_notes:"Favorite drinks or details",f_submit:"Prepare my quote request",
-  f_err:"Please add your name and phone.",send_text:"Text both numbers",send_hint:"Last step: tap the button below. Your texting app will open with your request ready. Just press <b>Send</b>.",copy:"Copy",copied:"Copied",
+  f_err:"Please add your name and phone.",send_text:"Text both numbers",swipe:"Swipe",send_hint:"Last step: tap the button below. Your texting app will open with your request ready. Just press <b>Send</b>.",copy:"Copy",copied:"Copied",
   out_note:"Your request isn't sent until you press Send in your texting app. It goes to both of our numbers in one group text. Or send it to just one number, or copy it and text it to (302) 333-0346 and (302) 513-3677.",
   foot_script:"Signature drinks, unforgettable moments",fine:"We serve alcohol only to guests 21+. Please drink responsibly.",
   priced:"Priced by guests and hours",get_quote:"Get quote",popular:"Most booked",
@@ -308,7 +327,7 @@ const T = {
   pkgs_title:"Paquetes",addons:"Extras",how_title:"Cómo funciona",book_title:"Reserva tu evento",book_k:"Reserva tu evento",
   book_script:"Buenos tragos,<br>mejores momentos",f_name:"Nombre",f_phone:"Teléfono",f_date:"Fecha del evento",f_guests:"Invitados",f_type:"Tipo de evento",
   f_pkg:"Paquete",f_hours:"Horas de servicio",f_city:"Ciudad / Lugar",f_notes:"Bebidas favoritas o detalles",f_submit:"Preparar mi cotización",
-  f_err:"Agrega tu nombre y teléfono, por favor.",send_text:"Enviar a ambos números",send_hint:"Último paso: toca el botón de abajo. Tu app de mensajes se abrirá con tu solicitud lista. Solo presiona <b>Enviar</b>.",copy:"Copiar",copied:"Copiado",
+  f_err:"Agrega tu nombre y teléfono, por favor.",send_text:"Enviar a ambos números",swipe:"Desliza",send_hint:"Último paso: toca el botón de abajo. Tu app de mensajes se abrirá con tu solicitud lista. Solo presiona <b>Enviar</b>.",copy:"Copiar",copied:"Copiado",
   out_note:"Tu solicitud no se envía hasta que presiones Enviar en tu app de mensajes. Llega a nuestros dos números en un solo mensaje de grupo. También puedes enviarla a un solo número, o copiarla y enviarla al (302) 333-0346 y (302) 513-3677.",
   foot_script:"Bebidas de autor, momentos únicos",fine:"Servimos alcohol solo a mayores de 21 años. Bebe con responsabilidad.",
   priced:"Precio según invitados y horas",get_quote:"Cotizar",popular:"El más reservado",
@@ -452,6 +471,28 @@ const ICONS={
   drop:'<svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>'
 };
 
+
+function setupSliders(){
+  document.querySelectorAll(".snav").forEach(n=>n.remove());
+  document.querySelectorAll(".slider").forEach(sl=>{
+    const items=[...sl.children]; if(items.length<2) return;
+    const nav=document.createElement("div"); nav.className="snav";
+    nav.innerHTML='<button type="button" class="arr" aria-label="Previous">&#8249;</button><div class="dots"></div><button type="button" class="arr" aria-label="Next">&#8250;</button>';
+    const [prev,dots,next]=nav.children;
+    items.forEach((it,i)=>{const d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Slide "+(i+1));d.onclick=()=>go(i);dots.appendChild(d);});
+    sl.after(nav);
+    const left=i=>items[i].offsetLeft-items[0].offsetLeft;
+    function go(i){i=Math.max(0,Math.min(items.length-1,i));sl.scrollTo({left:left(i)});}
+    function cur(){let best=0,bd=1e9;items.forEach((it,i)=>{const d=Math.abs(left(i)-sl.scrollLeft);if(d<bd){bd=d;best=i}});return best;}
+    function upd(){const c=cur(),max=sl.scrollWidth-sl.clientWidth-2;
+      [...dots.children].forEach((d,i)=>d.classList.toggle("on",i===c));
+      prev.disabled=sl.scrollLeft<=2; next.disabled=sl.scrollLeft>=max;
+      nav.style.display=sl.scrollWidth<=sl.clientWidth+2?"none":"flex";}
+    prev.onclick=()=>go(cur()-1); next.onclick=()=>go(cur()+1);
+    let raf; sl.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+    addEventListener("resize",upd); upd();
+  });
+}
 /* ---------- render ---------- */
 let lang="en";
 try{const s=localStorage.getItem("sa_lang"); if(s==="es"||s==="en") lang=s; else if((navigator.language||"").startsWith("es")) lang="es";}catch(e){}
@@ -465,8 +506,8 @@ function render(){
 
   document.getElementById("menuBlocks").innerHTML=SECTIONS.map(s=>`
     <div class="menu-block reveal in">
-      <div class="menu-head">${ICONS[s.icon]}${esc(s.title[lang])}</div>
-      <div class="grid">${s.drinks.map(d=>`
+      <div class="menu-head">${ICONS[s.icon]}${esc(s.title[lang])}<span class="swipe-hint">${t.swipe} &rarr;</span></div>
+      <div class="grid slider">${s.drinks.map(d=>`
         <article class="drink" style="--glow:${d.c[0]}44">
           <div class="pic"><img src="${IMG["d"+d.n]}" alt="${esc(d.name)}" loading="lazy"></div>
           <div class="info"><h3><b>${d.n}.</b> ${esc(d.name)}</h3><p>${esc(d[lang])}</p></div>
@@ -496,6 +537,7 @@ function render(){
   pk.innerHTML=PKGS.map(p=>`<option value="${p.key}">${esc(p.name[lang])}</option>`).join(""); pk.value=pv;
 
   if(document.getElementById("out").classList.contains("show")) buildMsg();
+  setupSliders();
 }
 
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{
